@@ -9,36 +9,42 @@ export const metadata: Metadata = {
 
 export default function CateringPage() {
   return (
-    <div className="section py-16">
-      <div className="max-w-xl">
+    <div>
+      <div className="page-header">
         <span className="eyebrow">Catering</span>
-        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">
-          Bring Thai Corner to Your Event
-        </h1>
-        <p className="mt-4 text-ink-soft">
-          From office lunches to family gatherings, Thai Corner can put
-          together a spread of favorites — curries, noodles, satay, and
-          more — for your next event. Call ahead with your date and
-          headcount and the team will help you build a package.
-        </p>
+        <h1 className="mt-3 text-5xl sm:text-6xl">Bring Thai Corner to Your Event</h1>
+        <div className="divider mt-6" />
+      </div>
 
-        <div className="mt-8 rounded-2xl border border-[var(--surface-line)] bg-surface-raised p-6">
-          <p className="text-sm font-semibold text-ink">Call to book catering</p>
-          <a href={business.phoneHref} className="mt-1 block text-2xl font-semibold text-jade-dark">
-            {business.phone}
-          </a>
-          <p className="mt-3 text-sm text-ink-soft">
-            {business.address.line1}, {business.address.line2}
+      <div className="section pb-24">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-ink-soft">
+            From office lunches to family gatherings, Thai Corner can put
+            together a spread of favorites — curries, noodles, satay, and
+            more — for your next event. Call ahead with your date and
+            headcount and the team will help you build a package.
           </p>
-        </div>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a href={business.phoneHref} className="btn btn-primary">
-            Call Now
-          </a>
-          <a href="/menu" className="btn btn-ghost">
-            Browse Menu
-          </a>
+          <div className="mt-10 rounded-sm border border-[var(--surface-line)] bg-surface-raised p-8">
+            <p className="text-xs font-medium uppercase tracking-[0.15em] text-ink-soft">
+              Call to book catering
+            </p>
+            <a href={business.phoneHref} className="mt-2 block font-[family-name:var(--font-display)] text-3xl font-bold text-gold">
+              {business.phone}
+            </a>
+            <p className="mt-3 text-sm text-ink-soft">
+              {business.address.line1}, {business.address.line2}
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a href={business.phoneHref} className="btn btn-primary">
+              Call Now
+            </a>
+            <a href="/menu" className="btn btn-ghost">
+              Browse Menu
+            </a>
+          </div>
         </div>
       </div>
     </div>

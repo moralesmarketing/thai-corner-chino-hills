@@ -35,6 +35,7 @@ export type MenuItem = {
   name: string;
   price: string;
   description?: string;
+  tag?: "Popular" | "Signature" | "Vegetarian";
 };
 
 export type MenuCategory = {
@@ -48,16 +49,16 @@ export const menu: MenuCategory[] = [
     id: "appetizers",
     title: "Appetizers",
     items: [
-      { name: "Egg Rolls", price: "$12.95", description: "Fried veggies, 5 rolls" },
-      { name: "Fried Tofu", price: "$13.95", description: "Sweet sauce with nut" },
+      { name: "Egg Rolls", price: "$12.95", description: "Fried veggies, 5 rolls", tag: "Popular" },
+      { name: "Fried Tofu", price: "$13.95", description: "Sweet sauce with nut", tag: "Vegetarian" },
       { name: "Fried Dumpling", price: "$13.95", description: "Chicken, 8 pcs" },
       { name: "Fried Wonton", price: "$13.95", description: "Chicken, 8 pcs" },
       { name: "Fish Cake", price: "$15.95", description: "6 pcs" },
-      { name: "Cheese Wonton", price: "$13.95", description: "8 pcs" },
+      { name: "Cheese Wonton", price: "$13.95", description: "8 pcs", tag: "Popular" },
       { name: "Wings", price: "$15.95", description: "Fried garlic wings and drumsticks" },
       { name: "Fried Calamari", price: "$15.95" },
       { name: "Shrimp Tempura", price: "$15.95", description: "8 pcs" },
-      { name: "Chicken Satay", price: "$16.95", description: "Skewers, grilled chicken, peanut sauce on the side" },
+      { name: "Chicken Satay", price: "$16.95", description: "Skewers, grilled chicken, peanut sauce on the side", tag: "Popular" },
       { name: "Thai Sausage", price: "$16.95", description: "Esan style, served with cabbage, ginger, nut, chili, shallot" },
       { name: "Pork Jerky", price: "$16.95", description: "Marinated, deep-fried" },
     ],
@@ -75,16 +76,16 @@ export const menu: MenuCategory[] = [
       { name: "Num Tok Beef Salad", price: "$19.95", description: "Grilled beef, roasted rice powder, shallot, green onion, cilantro, lime dressing" },
       { name: "Raw Shrimp Salad", price: "$18.95", description: "Tomato, carrot, cilantro, cabbage, lime dressing" },
       { name: "Raw Crab Salad", price: "$20.95", description: "Tomato, green bean, garlic, lime dressing" },
-      { name: "Papaya Salad", price: "$15.95" },
+      { name: "Papaya Salad", price: "$15.95", tag: "Popular" },
     ],
   },
   {
     id: "soups",
     title: "Soups",
     items: [
-      { name: "Tom Yum Soup", price: "$17.95", description: "Lemongrass, lime, mushroom, tomato, cilantro, chili shrimp oil" },
+      { name: "Tom Yum Soup", price: "$17.95", description: "Lemongrass, lime, mushroom, tomato, cilantro, chili shrimp oil", tag: "Popular" },
       { name: "Tom Kha Soup", price: "$18.95", description: "Coconut milk, lemongrass, lime, mushroom, tomato, cilantro, chili shrimp oil" },
-      { name: "Veggie Tofu Soup", price: "$17.95", description: "Cabbage, onion, green onion, carrot" },
+      { name: "Veggie Tofu Soup", price: "$17.95", description: "Cabbage, onion, green onion, carrot", tag: "Vegetarian" },
       { name: "Wonton Soup", price: "$17.95", description: "Chicken wonton, bok choy, green onion" },
     ],
   },
@@ -92,7 +93,7 @@ export const menu: MenuCategory[] = [
     id: "noodle-soup",
     title: "Noodle Soup",
     items: [
-      { name: "Boat Noodle Soup", price: "$18.95", description: "Thin noodle, beef balls, sprout, green onion, basil, garlic oil, crispy pork rinds" },
+      { name: "Boat Noodle Soup", price: "$18.95", description: "Thin noodle, beef balls, sprout, green onion, basil, garlic oil, crispy pork rinds", tag: "Signature" },
       { name: "Tom Yum Noodle Soup", price: "$18.95", description: "Flat noodle, shrimp, pork, fish cake, fish balls, nut, lime, sprout, green onion" },
       { name: "Tae Jeiw Noodle", price: "$18.95", description: "Flat noodle, shrimp, pork, fish cake, fish balls, lime, sprout, green onion" },
       { name: "Khao Soi Noodle", price: "$18.95", description: "Choice of protein, egg noodle, shallot, green onion, sprout, garlic, pickled cabbage" },
@@ -103,9 +104,9 @@ export const menu: MenuCategory[] = [
     id: "curries",
     title: "Curries",
     items: [
-      { name: "Yellow Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, potato, carrot" },
-      { name: "Red Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, bamboo, green bean, bell pepper, basil" },
-      { name: "Green Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, eggplant, bamboo, green bean, pea carrot, bell pepper, basil" },
+      { name: "Yellow Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, potato, carrot", tag: "Popular" },
+      { name: "Red Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, bamboo, green bean, bell pepper, basil", tag: "Popular" },
+      { name: "Green Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, eggplant, bamboo, green bean, pea carrot, bell pepper, basil", tag: "Popular" },
       { name: "Penang Curry", price: "$17.95", description: "Choice of protein, curry paste, coconut milk, bell pepper, lime leaves" },
     ],
   },
@@ -113,10 +114,10 @@ export const menu: MenuCategory[] = [
     id: "pan-fried-noodles",
     title: "Pan Fried Noodles",
     items: [
-      { name: "Pad Thai Noodle", price: "$17.95", description: "Choice of protein, thin noodle, egg, sprout, green onion" },
-      { name: "Pad See-Ew Noodle", price: "$17.95", description: "Choice of protein, flat noodle, sweet soy sauce, egg, broccoli, carrot" },
-      { name: "Pad Kee Mao Noodle", price: "$17.95", description: "Choice of protein, flat noodle, basil, onion, bell pepper, mushroom, garlic" },
-      { name: "Rad Na Fried Noodle", price: "$17.95", description: "Choice of protein, flat noodle, gravy, broccoli, carrot, garlic, soy bean" },
+      { name: "Pad Thai Noodle", price: "$17.95", description: "Choice of protein, thin noodle, egg, sprout, green onion", tag: "Popular" },
+      { name: "Pad See-Ew Noodle", price: "$17.95", description: "Choice of protein, flat noodle, sweet soy sauce, egg, broccoli, carrot", tag: "Popular" },
+      { name: "Pad Kee Mao Noodle", price: "$17.95", description: "Choice of protein, flat noodle, basil, onion, bell pepper, mushroom, garlic", tag: "Popular" },
+      { name: "Rad Na Fried Noodle", price: "$17.95", description: "Choice of protein, flat noodle, gravy, broccoli, carrot, garlic, soy bean", tag: "Popular" },
       { name: "Chow Mein Noodle", price: "$17.95", description: "Choice of protein, yakisoba, cabbage, mushroom, carrot, broccoli, onion, green onion, garlic" },
       { name: "Pad Woon Sen Noodle", price: "$17.95", description: "Choice of protein, glass noodle, egg, cabbage, tomato, mushroom, garlic, onion, green onion" },
       { name: "Kai Kua Fried Noodle", price: "$17.95", description: "Choice of protein, flat noodle, egg, sprout, green onion, lettuce" },
@@ -153,7 +154,7 @@ export const menu: MenuCategory[] = [
     id: "fried-rice",
     title: "Fried Rice",
     items: [
-      { name: "Thai Fried Rice", price: "$17.95", description: "Choice of protein, egg, onion, tomato" },
+      { name: "Thai Fried Rice", price: "$17.95", description: "Choice of protein, egg, onion, tomato", tag: "Popular" },
       { name: "Basil Fried Rice", price: "$17.95", description: "Choice of protein, basil, bell pepper, onion, green onion" },
     ],
   },
@@ -161,9 +162,9 @@ export const menu: MenuCategory[] = [
     id: "special-fried-rice",
     title: "Special Fried Rice",
     items: [
-      { name: "Crab Fried Rice", price: "$20.95", description: "Real crab meat, egg, onion, tomato, crab paste" },
+      { name: "Crab Fried Rice", price: "$20.95", description: "Real crab meat, egg, onion, tomato, crab paste", tag: "Popular" },
       { name: "Spicy Shrimp Paste Fried Rice", price: "$20.95", description: "Egg, shrimp paste, onion, green onion" },
-      { name: "Pineapple Fried Rice", price: "$20.95", description: "Chicken, shrimp, egg, raisin, cashew nut, curry powder, Chinese sausage, pea carrot" },
+      { name: "Pineapple Fried Rice", price: "$20.95", description: "Chicken, shrimp, egg, raisin, cashew nut, curry powder, Chinese sausage, pea carrot", tag: "Popular" },
       { name: "Pork Rib Fried Rice", price: "$22.95", description: "Egg, garlic, sweet sauce" },
       { name: "South Sea Fried Rice", price: "$23.95", description: "Shrimp, fish, mussel, squid, imitation crab, egg, bell pepper, basil, chili oil" },
       { name: "Fried Chicken over Fried Rice", price: "$22.95", description: "Egg, pea carrot, cheese wonton, cucumber" },
@@ -177,7 +178,7 @@ export const menu: MenuCategory[] = [
       { name: "Moo Yang", price: "$19.95", description: "Charbroiled pork, spicy lime sauce on the side" },
       { name: "Fried Pork Rib", price: "$19.95", description: "Garlic onion sweet sauce on the side" },
       { name: "Kai Yang", price: "$19.95", description: "Thai style grilled chicken legs and thighs" },
-      { name: "Crying Tiger", price: "$20.95", description: "Grilled beef with lime sauce on the side" },
+      { name: "Crying Tiger", price: "$20.95", description: "Grilled beef with lime sauce on the side", tag: "Popular" },
       { name: "Spicy Fish Fillet", price: "$20.95", description: "Fried, sauteed, bell pepper, curry paste, chili secret sauce, basil" },
       { name: "Hainan Chicken", price: "$19.95" },
     ],
@@ -211,7 +212,7 @@ export const menu: MenuCategory[] = [
     id: "desserts",
     title: "Desserts",
     items: [
-      { name: "Mango Sticky Rice", price: "$14.95" },
+      { name: "Mango Sticky Rice", price: "$14.95", tag: "Popular" },
       { name: "Roti", price: "$6.95" },
       { name: "Fried Banana", price: "$9.95" },
     ],
@@ -220,7 +221,7 @@ export const menu: MenuCategory[] = [
     id: "beverages",
     title: "Beverages",
     items: [
-      { name: "Thai Tea", price: "$6.95" },
+      { name: "Thai Tea", price: "$6.95", tag: "Popular" },
       { name: "Thai Coffee", price: "$6.95" },
       { name: "Iced Green Tea", price: "$5.95" },
       { name: "Soda", price: "$3.50" },

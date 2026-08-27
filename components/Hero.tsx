@@ -3,17 +3,29 @@ import { business } from "@/lib/site-data";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="section grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
-        <div>
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden">
+      <Image
+        src="/images/hero-pad-thai.jpg"
+        alt="Fresh pad Thai with herbs and lime at Thai Corner"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-surface/70 via-surface/50 to-surface" />
+      <div className="absolute inset-0 bg-gradient-to-r from-surface/60 to-transparent" />
+
+      <div className="section relative z-10 py-24">
+        <div className="max-w-xl">
           <span className="eyebrow">Chino Hills, CA</span>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            {business.tagline}
+          <h1 className="mt-4 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+            Bold Flavors.
+            <br />
+            Cooked Like Home.
           </h1>
           <p className="mt-6 max-w-md text-lg text-ink-soft">
             A family-run Thai kitchen serving boat noodle soup, curries, and
-            wok-tossed noodles made fresh to order — the way it tastes back
-            home.
+            wok-tossed noodles made fresh to order.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -25,9 +37,9 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-ink-soft">
+          <div className="mt-12 flex flex-wrap items-center gap-6 text-sm text-ink-soft">
             <div className="flex items-center gap-2">
-              <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink">
+              <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-ink">
                 {business.rating.yelp.score}
               </span>
               <span>
@@ -38,7 +50,7 @@ export default function Hero() {
             </div>
             <div className="h-8 w-px bg-[var(--surface-line)]" />
             <div className="flex items-center gap-2">
-              <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink">
+              <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-ink">
                 {business.rating.grubhub.score}
               </span>
               <span>
@@ -48,17 +60,6 @@ export default function Hero() {
               </span>
             </div>
           </div>
-        </div>
-
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-xl md:aspect-[5/6]">
-          <Image
-            src="/images/hero-pad-thai.jpg"
-            alt="Fresh pad Thai with herbs and lime at Thai Corner"
-            fill
-            priority
-            sizes="(min-width: 768px) 45vw, 90vw"
-            className="object-cover"
-          />
         </div>
       </div>
     </section>

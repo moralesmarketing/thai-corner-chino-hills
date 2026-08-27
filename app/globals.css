@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --surface: #fbf6ec;
-  --surface-raised: #f4ecdb;
-  --surface-line: rgba(43, 33, 22, 0.1);
+  --surface: #0a0a0a;
+  --surface-raised: #141414;
+  --surface-line: rgba(245, 245, 240, 0.1);
 
-  --ink: #2a2018;
-  --ink-soft: #5c5042;
-  --ink-faint: #8a7e6d;
+  --ink: #f5f5f0;
+  --ink-soft: #9ca3af;
+  --ink-faint: #6b7280;
 
-  --jade: #0e5c4b;
-  --jade-dark: #0a4438;
-  --gold: #c9972f;
-  --gold-soft: rgba(201, 151, 47, 0.14);
-  --chili: #b3312a;
-  --chili-soft: rgba(179, 49, 42, 0.12);
+  --red: #b5232d;
+  --red-soft: rgba(212, 52, 63, 0.15);
+  --gold: #d4a843;
+  --gold-soft: rgba(212, 168, 67, 0.15);
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.15);
 }
 
 @theme inline {
@@ -24,12 +24,12 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
-  --color-jade: var(--jade);
-  --color-jade-dark: var(--jade-dark);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
-  --color-chili: var(--chili);
-  --color-chili-soft: var(--chili-soft);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
@@ -48,12 +48,13 @@ html {
 
   h1, h2, h3, h4 {
     font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-weight: 700;
     text-wrap: balance;
   }
 }
 
 ::selection {
-  background: var(--jade);
+  background: var(--red);
   color: white;
 }
 
@@ -61,11 +62,11 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  border-radius: 9999px;
-  padding: 0.85em 1.7em;
+  border-radius: 4px;
+  padding: 0.9em 1.8em;
   font-weight: 600;
   font-size: 0.78rem;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
@@ -73,39 +74,47 @@ html {
 .btn:active { transform: scale(0.97); }
 
 .btn-primary {
-  background: var(--jade);
-  color: white;
+  background: var(--red);
+  color: var(--ink);
 }
-.btn-primary:hover { background: var(--jade-dark); }
+.btn-primary:hover { background: #931c25; }
 
 .btn-ghost {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--surface-line);
 }
-.btn-ghost:hover { background: var(--ink); color: var(--surface); }
+.btn-ghost:hover { border-color: var(--ink); }
 
 .eyebrow {
   font-family: var(--font-body), sans-serif;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--chili);
+  color: var(--red);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.divider {
+  height: 1px;
+  width: 4rem;
+  margin-inline: auto;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  padding: 0.25em 0.85em;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink);
+  padding: 0.2em 0.75em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
-.badge-jade { background: rgba(14, 92, 75, 0.12); color: var(--jade-dark); }
-.badge-gold { background: var(--gold-soft); color: #7a5a18; }
-.badge-chili { background: var(--chili-soft); color: var(--chili); }
+.badge-red { background: var(--red-soft); color: #d4343f; }
+.badge-gold { background: var(--gold-soft); color: var(--gold); }
+.badge-green { background: var(--green-soft); color: var(--green); }
 
 .section {
   max-width: 1120px;
@@ -115,4 +124,18 @@ html {
 
 @media (min-width: 768px) {
   .section { padding-inline: 2.5rem; }
+}
+
+.page-header {
+  position: relative;
+  padding-block: 5rem 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(181, 35, 45, 0.12), transparent 60%);
+  pointer-events: none;
 }

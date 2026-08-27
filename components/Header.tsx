@@ -2,7 +2,7 @@ import Link from "next/link";
 import { business } from "@/lib/site-data";
 
 const links = [
-  { href: "/#favorites", label: "Favorites" },
+  { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
   { href: "/#story", label: "Our Story" },
   { href: "/#location", label: "Location" },
@@ -10,15 +10,10 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--surface-line)] bg-[var(--surface)]/95 backdrop-blur">
-      <div className="section flex items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jade text-sm font-semibold text-white">
-            TC
-          </span>
-          <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">
-            {business.name}
-          </span>
+    <header className="sticky top-0 z-50 border-b border-[var(--surface-line)] bg-surface/90 backdrop-blur">
+      <div className="section flex items-center justify-between py-5">
+        <Link href="/" className="font-[family-name:var(--font-body)] text-lg font-bold uppercase tracking-[0.3em] text-ink">
+          Thai Corner
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -26,7 +21,7 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-ink-soft transition-colors hover:text-jade"
+              className="text-xs font-medium uppercase tracking-[0.15em] text-ink-soft transition-colors hover:text-ink"
             >
               {l.label}
             </Link>

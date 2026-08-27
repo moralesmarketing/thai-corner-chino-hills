@@ -2,13 +2,16 @@ import { business } from "@/lib/site-data";
 
 export default function LocationSection() {
   return (
-    <section id="location" className="bg-surface-raised py-20">
+    <section id="location" className="py-24">
+      <div className="page-header !py-0 !pb-16">
+        <span className="eyebrow">Visit Us</span>
+        <h2 className="mt-3 text-3xl sm:text-4xl">Find Us</h2>
+        <div className="divider mt-6" />
+      </div>
+
       <div className="section grid gap-12 md:grid-cols-2">
         <div>
-          <span className="eyebrow">Visit Us</span>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Hours &amp; Location</h2>
-
-          <div className="mt-8 space-y-1">
+          <div className="space-y-1">
             {business.hours.map((h) => (
               <div
                 key={h.day}
@@ -26,7 +29,7 @@ export default function LocationSection() {
               <br />
               {business.address.line2}
             </p>
-            <a href={business.phoneHref} className="block font-semibold text-ink hover:text-jade">
+            <a href={business.phoneHref} className="block font-semibold text-ink hover:text-red">
               {business.phone}
             </a>
             <p>Free parking, in the plaza with Stater Bros. Markets.</p>
@@ -42,7 +45,7 @@ export default function LocationSection() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-[var(--surface-line)]">
+        <div className="overflow-hidden rounded-sm border border-[var(--surface-line)]">
           <iframe
             src={business.mapEmbedSrc}
             width="100%"
