@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface: #fbf6ec;
+  --surface-raised: #f4ecdb;
+  --surface-line: rgba(43, 33, 22, 0.1);
+
+  --ink: #2a2018;
+  --ink-soft: #5c5042;
+  --ink-faint: #8a7e6d;
+
+  --jade: #0e5c4b;
+  --jade-dark: #0a4438;
+  --gold: #c9972f;
+  --gold-soft: rgba(201, 151, 47, 0.14);
+  --chili: #b3312a;
+  --chili-soft: rgba(179, 49, 42, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-line: var(--surface-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-jade: var(--jade);
+  --color-jade-dark: var(--jade-dark);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-chili: var(--chili);
+  --color-chili-soft: var(--chili-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    text-wrap: balance;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background: var(--jade);
+  color: white;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border-radius: 9999px;
+  padding: 0.85em 1.7em;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--jade);
+  color: white;
+}
+.btn-primary:hover { background: var(--jade-dark); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--surface-line);
+}
+.btn-ghost:hover { background: var(--ink); color: var(--surface); }
+
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--chili);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25em 0.85em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.badge-jade { background: rgba(14, 92, 75, 0.12); color: var(--jade-dark); }
+.badge-gold { background: var(--gold-soft); color: #7a5a18; }
+.badge-chili { background: var(--chili-soft); color: var(--chili); }
+
+.section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section { padding-inline: 2.5rem; }
 }
