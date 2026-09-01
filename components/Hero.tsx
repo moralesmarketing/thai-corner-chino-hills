@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-surface/70 via-surface/50 to-surface" />
       <div className="absolute inset-0 bg-gradient-to-r from-surface/60 to-transparent" />
 
-      <div className="relative z-10 w-full py-24 px-6 sm:px-10 md:px-16 lg:px-20">
+      <div className="relative z-10 w-full py-24 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32">
         <div className="max-w-xl">
           <span className="eyebrow">Chino Hills, CA</span>
           <h1 className="mt-4 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
