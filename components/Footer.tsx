@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { business } from "@/lib/site-data";
 
@@ -6,9 +7,13 @@ export default function Footer() {
     <footer className="border-t border-[var(--surface-line)] bg-surface">
       <div className="section grid gap-10 py-14 md:grid-cols-3">
         <div>
-          <span className="font-[family-name:var(--font-body)] text-base font-bold uppercase tracking-[0.3em] text-ink">
-            Thai Corner
-          </span>
+          <Image
+            src="/images/logo.png"
+            alt="Thai Corner"
+            width={442}
+            height={218}
+            className="h-12 w-auto"
+          />
           <p className="mt-4 max-w-xs text-sm text-ink-soft">
             Family-run Thai kitchen in Chino Hills — every dish made close to
             how it tastes back home.

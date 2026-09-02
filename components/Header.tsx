@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { business } from "@/lib/site-data";
 
@@ -12,8 +13,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--surface-line)] bg-surface/90 backdrop-blur">
       <div className="section flex items-center justify-between py-5">
-        <Link href="/" className="font-[family-name:var(--font-body)] text-lg font-bold uppercase tracking-[0.3em] text-ink">
-          Thai Corner
+        <Link href="/" className="shrink-0">
+          <Image
+            src="/images/logo.png"
+            alt="Thai Corner"
+            width={442}
+            height={218}
+            priority
+            className="h-11 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
